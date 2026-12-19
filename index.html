@@ -18,7 +18,6 @@
       --text: #f8fafc;
       --muted: #94a3b8;
       --primary: #3b82f6;
-      --primary-hover: #2563eb;
       --success: #10b981;
       --warning: #f59e0b;
       --danger: #ef4444;
@@ -37,17 +36,13 @@
       font-variant-numeric: tabular-nums;
     }
 
-    body.ringing {
-      animation: flashGreen 0.7s infinite alternate;
-    }
+    body.ringing { animation: flashGreen 0.7s infinite alternate; }
     @keyframes flashGreen {
       from { background: #064e3b; }
       to { background: #10b981; }
     }
 
-    body.waiter-ringing {
-      animation: flashAmber 0.7s infinite alternate;
-    }
+    body.waiter-ringing { animation: flashAmber 0.7s infinite alternate; }
     @keyframes flashAmber {
       from { background: #78350f; }
       to { background: #f59e0b; }
@@ -77,7 +72,6 @@
       gap: 10px;
       font-weight: 800;
       font-size: 1.25rem;
-      letter-spacing: 0.3px;
     }
 
     .brand-dot {
@@ -99,10 +93,7 @@
       font-size: 0.78rem;
       cursor: pointer;
     }
-    .chip-btn.active {
-      background: var(--primary);
-      border-color: var(--primary);
-    }
+    .chip-btn.active { background: var(--primary); border-color: var(--primary); }
 
     .card {
       background: var(--card);
@@ -114,12 +105,7 @@
 
     .center { text-align: center; }
 
-    .ticket-label {
-      color: var(--muted);
-      font-size: 0.95rem;
-      margin-bottom: 6px;
-    }
-
+    .ticket-label { color: var(--muted); font-size: 0.95rem; margin-bottom: 6px; }
     .ticket-number {
       font-size: 5.2rem;
       font-weight: 900;
@@ -193,8 +179,8 @@
 
     .tabs {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 6px;
       margin-bottom: 12px;
     }
 
@@ -207,10 +193,7 @@
       flex-direction: column;
       gap: 10px;
     }
-    .order-item.is-ready {
-      border-color: var(--success);
-      background: rgba(16,185,129,0.12);
-    }
+    .order-item.is-ready { border-color: var(--success); background: rgba(16,185,129,0.12); }
 
     .badge {
       padding: 3px 8px;
@@ -223,8 +206,28 @@
     .badge-online { background: rgba(16,185,129,0.22); color: #6ee7b7; }
     .badge-offline { background: rgba(148,163,184,0.2); color: #cbd5e1; }
 
+    .qr-box {
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .qr-box img { width: 220px; height: 220px; display: block; }
+    .qr-url {
+      font-size: 0.82rem;
+      color: #334155;
+      word-break: break-all;
+      direction: ltr;
+      text-align: center;
+    }
+
     .hidden { display: none !important; }
     .muted { color: var(--muted); font-size: 0.86rem; }
+    .ok-msg { color: #6ee7b7; font-size: 0.86rem; }
     .error-msg { color: #fca5a5; font-size: 0.86rem; margin-top: 6px; }
     .big-alert {
       background: rgba(0,0,0,0.25);
@@ -275,7 +278,7 @@
           <button class="btn btn-primary hidden" id="btn-new-ticket">أخذ رقم جديد لطلب آخر</button>
         </div>
 
-        <p class="muted" style="margin-top:12px;" id="cust-hint">
+        <p class="muted" style="margin-top:12px;">
           اضغط «تفعيل الجرس» ليعمل صوت التنبيه فور جاهزية طلبك.
         </p>
       </div>
@@ -285,11 +288,11 @@
     <section id="view-waiter" class="stack hidden">
       <div class="card stack" id="waiter-login-card">
         <h2>دخول النادل</h2>
-        <p class="muted">اختر اسمك وأدخل رمز PIN الخاص بك لاستقبال نداءات الكاشير وربط طلبات الطاولات.</p>
+        <p class="muted">اختر اسمك وأدخل رمز الدخول الخاص بك.</p>
         <select id="waiter-select">
           <option value="">-- اختر اسم النادل --</option>
         </select>
-        <input type="password" id="waiter-pin-input" placeholder="رمز PIN" inputmode="numeric" />
+        <input type="password" id="waiter-pin-input" placeholder="رمز الدخول" inputmode="numeric" autocomplete="off" />
         <button class="btn" id="btn-waiter-login">دخول إلى الخدمة</button>
         <div class="error-msg hidden" id="waiter-login-error"></div>
       </div>
@@ -329,8 +332,8 @@
     <section id="view-admin" class="stack hidden">
       <div class="card stack" id="admin-login-card">
         <h2>لوحة الكاشير / المسؤول</h2>
-        <p class="muted">أدخل رمز PIN للدخول إلى إدارة الطلبات والنوادل.</p>
-        <input type="password" id="admin-pin-input" placeholder="رمز PIN (الافتراضي: 1234)" inputmode="numeric" />
+        <p class="muted">أدخل رمز الدخول للمتابعة.</p>
+        <input type="password" id="admin-pin-input" placeholder="رمز الدخول" inputmode="numeric" autocomplete="off" />
         <button class="btn" id="btn-admin-login">دخول</button>
         <div class="error-msg hidden" id="admin-login-error"></div>
       </div>
@@ -345,25 +348,49 @@
         </div>
 
         <div class="tabs">
-          <button class="btn btn-primary" id="tab-orders">الطلبات (<span id="count-orders">0</span>)</button>
-          <button class="btn btn-ghost" id="tab-waiters">النوادل (<span id="count-waiters">0</span>)</button>
+          <button class="btn btn-primary btn-sm" style="width:100%;" id="tab-orders">الطلبات (<span id="count-orders">0</span>)</button>
+          <button class="btn btn-ghost btn-sm" style="width:100%;" id="tab-waiters">النوادل (<span id="count-waiters">0</span>)</button>
+          <button class="btn btn-ghost btn-sm" style="width:100%;" id="tab-qr">QR الزبون</button>
         </div>
 
+        <!-- Orders Tab -->
         <div id="admin-orders-tab" class="stack">
           <div id="admin-orders-list" class="stack">
             <p class="muted center">لا توجد طلبات جارية حالياً.</p>
           </div>
         </div>
 
+        <!-- Waiters Tab -->
         <div id="admin-waiters-tab" class="stack hidden">
-          <div class="row">
-            <input type="text" id="new-waiter-name" placeholder="اسم النادل" style="flex:1.4;" />
-            <input type="text" id="new-waiter-pin" placeholder="PIN" inputmode="numeric" style="flex:0.8;" />
-            <button class="btn btn-success btn-sm" id="btn-add-waiter">إضافة</button>
+          <div class="card stack" style="padding:14px; background:rgba(15,23,42,0.5);">
+            <strong>إضافة حساب نادل جديد</strong>
+            <input type="text" id="new-waiter-name" placeholder="اسم النادل (مثال: أحمد)" />
+            <input type="password" id="new-waiter-pin" placeholder="رمز دخول النادل (مثال: 1111)" inputmode="numeric" autocomplete="off" />
+            <button class="btn btn-success" id="btn-add-waiter">حفظ وإضافة النادل</button>
+            <div class="ok-msg hidden" id="waiter-add-ok"></div>
+            <div class="error-msg hidden" id="waiter-add-err"></div>
           </div>
-          <div id="admin-waiters-list" class="stack" style="margin-top:8px;">
+
+          <div id="admin-waiters-list" class="stack" style="margin-top:6px;">
             <p class="muted center">لم تتم إضافة نوادل بعد.</p>
           </div>
+        </div>
+
+        <!-- QR Code Tab -->
+        <div id="admin-qr-tab" class="stack hidden">
+          <div class="qr-box">
+            <strong style="font-size:1.05rem;">QR Code الرسمي للزبائن</strong>
+            <img id="qr-img" alt="QR Code" />
+            <div class="qr-url" id="qr-url-text"></div>
+          </div>
+          <div class="row">
+            <button class="btn btn-primary btn-sm" style="flex:1;" id="btn-copy-qr-url">نسخ الرابط</button>
+            <button class="btn btn-success btn-sm" style="flex:1;" id="btn-print-qr">طباعة البطاقة</button>
+          </div>
+          <div class="ok-msg hidden center" id="qr-copy-msg">تم نسخ رابط الزبون.</div>
+          <p class="muted">
+            هذا هو الرابط الثابت الذي يمسحه الزبون لأخذ رقم تلقائي. إذا كنت تجرب محلياً، ارفعه أولاً على GitHub Pages ثم افتح لوحة الكاشير من هناك لاستخراج QR النهائي.
+          </p>
         </div>
       </div>
     </section>
@@ -385,7 +412,7 @@
       appId: "1:1036525505225:web:865d812efa79decd3d9b18"
     };
 
-    const ADMIN_PIN = "1234"; // غيّر الرمز من هنا متى شئت
+    const ADMIN_PIN = "0102";
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
 
@@ -406,21 +433,14 @@
         if (audioCtx.state === "suspended") await audioCtx.resume();
         audioReady = true;
         playBeep(1);
-      } catch (e) {
-        console.warn("Audio error:", e);
-      }
+      } catch (e) { console.warn("Audio error:", e); }
 
       try {
-        if ("wakeLock" in navigator) {
-          wakeLock = await navigator.wakeLock.request("screen");
-        }
+        if ("wakeLock" in navigator) wakeLock = await navigator.wakeLock.request("screen");
       } catch (_) {}
 
       const soundEl = document.getElementById("cust-sound-state");
-      if (soundEl) {
-        soundEl.textContent = "مفعّل";
-        soundEl.style.color = "#10b981";
-      }
+      if (soundEl) { soundEl.textContent = "مفعّل"; soundEl.style.color = "#10b981"; }
       const btnC = document.getElementById("btn-enable-audio");
       if (btnC) btnC.textContent = "الجرس مفعّل ✓";
       const btnW = document.getElementById("btn-waiter-audio");
@@ -456,17 +476,13 @@
     }
 
     function stopRinging() {
-      if (ringTimer) {
-        clearInterval(ringTimer);
-        ringTimer = null;
-      }
+      if (ringTimer) { clearInterval(ringTimer); ringTimer = null; }
       document.body.classList.remove("ringing", "waiter-ringing");
     }
 
     async function issueNextOrder({ type = "customer", waiterId = null, waiterName = null, table = "" } = {}) {
       const counterRef = doc(db, "meta", "daily_counter");
       const today = todayKey();
-
       const nextNum = await runTransaction(db, async (tx) => {
         const snap = await tx.get(counterRef);
         let num = 1;
@@ -476,20 +492,11 @@
         tx.set(counterRef, { date: today, lastNumber: num, updatedAt: serverTimestamp() });
         return num;
       });
-
       const orderRef = await addDoc(collection(db, "orders"), {
-        date: today,
-        number: nextNum,
-        type,
-        waiterId,
-        waiterName,
-        table: table.trim(),
-        status: "waiting",
-        ringCount: 0,
-        createdAt: serverTimestamp(),
-        createdMs: Date.now()
+        date: today, number: nextNum, type, waiterId, waiterName,
+        table: table.trim(), status: "waiting", ringCount: 0,
+        createdAt: serverTimestamp(), createdMs: Date.now()
       });
-
       return { id: orderRef.id, number: nextNum };
     }
 
@@ -502,6 +509,7 @@
         document.getElementById(`nav-${v}`).classList.toggle("active", v === view);
       });
       if (view === "customer") initCustomerFlow();
+      if (view === "admin") prepareQrTab();
     }
 
     document.querySelectorAll("[data-view]").forEach((btn) => {
@@ -516,12 +524,10 @@
     let lastWaiterAlertCount = 0;
     let lastWaiterOrderRings = {};
 
-    const ordersQ = query(collection(db, "orders"), where("date", "==", todayKey()));
-    onSnapshot(ordersQ, (snap) => {
+    onSnapshot(query(collection(db, "orders"), where("date", "==", todayKey())), (snap) => {
       allOrders = snap.docs
         .map((d) => ({ id: d.id, ...d.data() }))
         .sort((a, b) => (a.createdMs || 0) - (b.createdMs || 0));
-
       renderCustomerState();
       renderAdminOrders();
       renderWaiterOrders();
@@ -534,11 +540,9 @@
       checkWaiterIncomingAlert();
     });
 
+    // Customer
     async function initCustomerFlow() {
-      if (myOrderId && myOrderDate === todayKey()) {
-        renderCustomerState();
-        return;
-      }
+      if (myOrderId && myOrderDate === todayKey()) { renderCustomerState(); return; }
       myOrderId = null;
       try {
         const res = await issueNextOrder({ type: "customer" });
@@ -572,7 +576,6 @@
       }
 
       numEl.textContent = fmtNum(myOrder.number);
-
       const ahead = allOrders.filter(
         (o) => o.status === "waiting" && (o.createdMs || 0) < (myOrder.createdMs || 0)
       ).length;
@@ -612,6 +615,7 @@
       initCustomerFlow();
     });
 
+    // Waiter
     let activeWaiterId = localStorage.getItem("bipper_waiter_id") || null;
 
     function renderWaiterSelect() {
@@ -637,7 +641,7 @@
       const err = document.getElementById("waiter-login-error");
       const w = allWaiters.find((x) => x.id === wid);
       if (!w || w.pin !== pin) {
-        err.textContent = "اختر اسماً صحيحاً وأدخل رمز PIN المطابق.";
+        err.textContent = "اختر اسماً صحيحاً وأدخل رمز الدخول المطابق.";
         err.classList.remove("hidden");
         return;
       }
@@ -651,9 +655,7 @@
     });
 
     document.getElementById("btn-waiter-logout").addEventListener("click", async () => {
-      if (activeWaiterId) {
-        await updateDoc(doc(db, "waiters", activeWaiterId), { isActive: false }).catch(() => {});
-      }
+      if (activeWaiterId) await updateDoc(doc(db, "waiters", activeWaiterId), { isActive: false }).catch(() => {});
       activeWaiterId = null;
       localStorage.removeItem("bipper_waiter_id");
       stopRinging();
@@ -676,10 +678,7 @@
       const w = allWaiters.find((x) => x.id === activeWaiterId);
       const box = document.getElementById("waiter-alert-box");
       const text = document.getElementById("waiter-alert-text");
-      if (!w || !w.callAlert || !w.callAlert.active) {
-        box.classList.add("hidden");
-        return;
-      }
+      if (!w || !w.callAlert || !w.callAlert.active) { box.classList.add("hidden"); return; }
       text.textContent = w.callAlert.message || "مطلوب عند الكاشير!";
       box.classList.remove("hidden");
       if ((w.callAlert.count || 0) > lastWaiterAlertCount) {
@@ -691,9 +690,7 @@
     document.getElementById("btn-waiter-ack").addEventListener("click", async () => {
       stopRinging();
       if (!activeWaiterId) return;
-      await updateDoc(doc(db, "waiters", activeWaiterId), {
-        "callAlert.active": false
-      });
+      await updateDoc(doc(db, "waiters", activeWaiterId), { "callAlert.active": false });
     });
 
     function renderWaiterOrders() {
@@ -730,17 +727,19 @@
       }
     }
 
+    // Admin
     document.getElementById("btn-admin-login").addEventListener("click", () => {
       const pin = document.getElementById("admin-pin-input").value.trim();
       const err = document.getElementById("admin-login-error");
       if (pin !== ADMIN_PIN) {
-        err.textContent = "رمز PIN غير صحيح.";
+        err.textContent = "رمز الدخول غير صحيح.";
         err.classList.remove("hidden");
         return;
       }
       err.classList.add("hidden");
       document.getElementById("admin-login-card").classList.add("hidden");
       document.getElementById("admin-panel-card").classList.remove("hidden");
+      prepareQrTab();
     });
 
     document.getElementById("btn-admin-logout").addEventListener("click", () => {
@@ -753,19 +752,36 @@
       issueNextOrder({ type: "customer" });
     });
 
-    document.getElementById("tab-orders").addEventListener("click", () => {
-      document.getElementById("admin-orders-tab").classList.remove("hidden");
-      document.getElementById("admin-waiters-tab").classList.add("hidden");
-      document.getElementById("tab-orders").className = "btn btn-primary";
-      document.getElementById("tab-waiters").className = "btn btn-ghost";
+    function setAdminTab(tab) {
+      document.getElementById("admin-orders-tab").classList.toggle("hidden", tab !== "orders");
+      document.getElementById("admin-waiters-tab").classList.toggle("hidden", tab !== "waiters");
+      document.getElementById("admin-qr-tab").classList.toggle("hidden", tab !== "qr");
+      document.getElementById("tab-orders").className = `btn btn-sm ${tab === "orders" ? "btn-primary" : "btn-ghost"}`;
+      document.getElementById("tab-waiters").className = `btn btn-sm ${tab === "waiters" ? "btn-primary" : "btn-ghost"}`;
+      document.getElementById("tab-qr").className = `btn btn-sm ${tab === "qr" ? "btn-primary" : "btn-ghost"}`;
+      document.querySelectorAll("#admin-panel-card .tabs button").forEach((b) => b.style.width = "100%");
+    }
+
+    document.getElementById("tab-orders").addEventListener("click", () => setAdminTab("orders"));
+    document.getElementById("tab-waiters").addEventListener("click", () => setAdminTab("waiters"));
+    document.getElementById("tab-qr").addEventListener("click", () => { setAdminTab("qr"); prepareQrTab(); });
+
+    function prepareQrTab() {
+      const baseUrl = `${window.location.origin}${window.location.pathname}`;
+      document.getElementById("qr-url-text").textContent = baseUrl;
+      document.getElementById("qr-img").src =
+        `https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=8&data=${encodeURIComponent(baseUrl)}`;
+    }
+
+    document.getElementById("btn-copy-qr-url").addEventListener("click", async () => {
+      const url = document.getElementById("qr-url-text").textContent;
+      try { await navigator.clipboard.writeText(url); } catch (_) {}
+      const msg = document.getElementById("qr-copy-msg");
+      msg.classList.remove("hidden");
+      setTimeout(() => msg.classList.add("hidden"), 2500);
     });
 
-    document.getElementById("tab-waiters").addEventListener("click", () => {
-      document.getElementById("admin-waiters-tab").classList.remove("hidden");
-      document.getElementById("admin-orders-tab").classList.add("hidden");
-      document.getElementById("tab-waiters").className = "btn btn-primary";
-      document.getElementById("tab-orders").className = "btn btn-ghost";
-    });
+    document.getElementById("btn-print-qr").addEventListener("click", () => window.print());
 
     function renderAdminOrders() {
       const active = allOrders.filter((o) => o.status !== "done");
@@ -799,24 +815,29 @@
       `).join("");
     }
 
-    window.setOrderReady = (id, nextRing) =>
-      updateDoc(doc(db, "orders", id), { status: "ready", ringCount: nextRing });
-    window.markOrderDone = (id) =>
-      updateDoc(doc(db, "orders", id), { status: "done" });
+    window.setOrderReady = (id, nextRing) => updateDoc(doc(db, "orders", id), { status: "ready", ringCount: nextRing });
+    window.markOrderDone = (id) => updateDoc(doc(db, "orders", id), { status: "done" });
     window.removeOrder = (id) => deleteDoc(doc(db, "orders", id));
 
     document.getElementById("btn-add-waiter").addEventListener("click", async () => {
       const name = document.getElementById("new-waiter-name").value.trim();
       const pin = document.getElementById("new-waiter-pin").value.trim();
-      if (!name || !pin) return;
+      const ok = document.getElementById("waiter-add-ok");
+      const err = document.getElementById("waiter-add-err");
+      ok.classList.add("hidden");
+      err.classList.add("hidden");
+      if (!name || !pin) {
+        err.textContent = "يرجى إدخال اسم النادل ورمز الدخول.";
+        err.classList.remove("hidden");
+        return;
+      }
       await addDoc(collection(db, "waiters"), {
-        name,
-        pin,
-        isActive: false,
-        callAlert: { active: false, message: "", count: 0 }
+        name, pin, isActive: false, callAlert: { active: false, message: "", count: 0 }
       });
       document.getElementById("new-waiter-name").value = "";
       document.getElementById("new-waiter-pin").value = "";
+      ok.textContent = `تمت إضافة النادل «${name}» بنجاح.`;
+      ok.classList.remove("hidden");
     });
 
     function renderAdminWaiters() {
@@ -831,7 +852,7 @@
           <div class="row-between">
             <div>
               <strong>${w.name}</strong>
-              <span class="muted" style="margin-right:6px;">(PIN: ${w.pin})</span>
+              <span class="muted" style="margin-right:6px;">(رمز: ${w.pin})</span>
             </div>
             <span class="badge ${w.isActive ? "badge-online" : "badge-offline"}">
               ${w.isActive ? "متصل" : "غير متصل"}
@@ -847,9 +868,7 @@
     }
 
     window.callWaiter = (id, message, nextCount) =>
-      updateDoc(doc(db, "waiters", id), {
-        callAlert: { active: true, message, count: nextCount, updatedAt: serverTimestamp() }
-      });
+      updateDoc(doc(db, "waiters", id), { callAlert: { active: true, message, count: nextCount, updatedAt: serverTimestamp() } });
     window.deleteWaiter = (id) => deleteDoc(doc(db, "waiters", id));
 
     const urlParams = new URLSearchParams(window.location.search);
